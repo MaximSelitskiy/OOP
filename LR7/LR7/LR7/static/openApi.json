@@ -1,0 +1,384 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Coworking Space Management API",
+    "description": "API для управления системой коворкинга на C++ (Clean Architecture + Crow)",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18081",
+      "description": "Локальный сервер разработки"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Управление зонами",
+      "description": "Просмотр доступных локаций и рабочих мест"
+    },
+    {
+      "name": "Бронирование",
+      "description": "Создание и валидация бронирований"
+    },
+    {
+      "name": "Администрирование",
+      "description": "Управление системой и аналитика для админов"
+    }
+  ],
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [ "Авторизация" ],
+        "summary": "Регистрация нового пользователя",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "example": "ivan_ivanov"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "secret123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешная регистрация" },
+          "400": { "description": "Ошибка валидации или пользователь существует" }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [ "Вход" ],
+        "summary": "Вход в систему",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "example": "ivan_ivanov"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "secret123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Успешный вход, возвращает токен" },
+          "401": { "description": "Неверные учетные данные" }
+        }
+      }
+    },
+    "/api/v1/zones": {
+      "get": {
+        "tags": [ "Управление зонами" ],
+        "summary": "Получить список всех доступных зон",
+        "responses": {
+          "200": {
+            "description": "Успешный возврат списка зон",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessZoneList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bookings": {
+      "post": {
+        "tags": [ "Бронирование" ],
+        "summary": "Забронировать рабочее место или комнату",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBookingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Успешное бронирование",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessBooking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка валидации (наложение времени или некорректные данные)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tariffs/calculate": {
+      "get": {
+        "tags": [ "Тарифы" ],
+        "summary": "Расчет стоимости аренды",
+        "parameters": [
+          {
+            "name": "zoneId",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 1
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 1717152000
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer" },
+            "example": 1717162800
+          }
+        ],
+        "responses": {
+          "200": { "description": "Расчет успешно произведен" },
+          "400": { "description": "Неверные входные параметры" }
+        }
+      }
+    },
+    "/api/v1/admin/zones": {
+      "post": {
+        "tags": [ "Администрирование" ],
+        "summary": "Добавить новую зону коворкинга",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Zone"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Зона успешно создана",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessZone"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "StatusResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 400
+          },
+          "message": {
+            "type": "string",
+            "example": "Это время в выбранной зоне уже забронировано"
+          }
+        }
+      },
+      "CreateBookingRequest": {
+        "type": "object",
+        "required": [ "userId", "zoneId", "startTimeEpoch", "endTimeEpoch" ],
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "example": 42
+          },
+          "zoneId": {
+            "type": "integer",
+            "example": 1
+          },
+          "startTimeEpoch": {
+            "type": "integer",
+            "example": 1773752400
+          },
+          "endTimeEpoch": {
+            "type": "integer",
+            "example": 1773759600
+          }
+        }
+      },
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "zoneId": {
+            "type": "integer",
+            "example": 1
+          },
+          "userId": {
+            "type": "integer",
+            "example": 42
+          },
+          "startTimeEpoch": {
+            "type": "integer",
+            "example": 1773752400
+          },
+          "endTimeEpoch": {
+            "type": "integer",
+            "example": 1773759600
+          },
+          "totalPrice": {
+            "type": "number",
+            "example": 500.0
+          }
+        }
+      },
+      "Zone": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Open Space Place A"
+          },
+          "description": {
+            "type": "string",
+            "example": "Рабочее место у окна"
+          },
+          "type": {
+            "type": "integer",
+            "example": 0
+          },
+          "baseHourlyRate": {
+            "type": "number",
+            "example": 250.0
+          }
+        }
+      },
+      "SuccessBooking": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 201
+          },
+          "message": {
+            "type": "string",
+            "example": "Успешно забронировано"
+          },
+          "data": { "$ref": "#/components/schemas/Booking" }
+        }
+      },
+      "SuccessZone": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 201
+          },
+          "message": {
+            "type": "string",
+            "example": "Зона создана"
+          },
+          "data": { "$ref": "#/components/schemas/Zone" }
+        }
+      },
+      "SuccessZoneList": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "example": "Список зон загружен"
+          },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Zone" }
+          }
+        }
+      },
+      "SuccessPrice": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "example": "Расчет завершен"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "calculatedPrice": {
+                "type": "number",
+                "example": 500.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "type": "cargo",
+    "name": "Electronics",
+    "weight": 1.5,
+    "cost": 50.0
+  },
+  {
+    "type": "cargo",
+    "name": "Clothes",
+    "weight": 0.8,
+    "cost": 20.0
+  },
+  {
+    "type": "cargo",
+    "name": "Items",
+    "weight": 120.0,
+    "cost": 15.0
+  },
+  {
+    "type": "cargo",
+    "name": "Fastdie products",
+    "weight": 10.0,
+    "cost": 100.0
+  },
+  {
+    "type": "transport",
+    "name": "Truk (Land)",
+    "consumption": 15.0,
+    "speed": 80.0
+  },
+  {
+    "type": "transport",
+    "name": "Train (Land)",
+    "consumption": 5.0,
+    "speed": 60.0
+  },
+  {
+    "type": "transport",
+    "name": "Tanker (Water)",
+    "consumption": 2.0,
+    "speed": 35.0
+  },
+  {
+    "type": "transport",
+    "name": "Plane (Air)",
+    "consumption": 150.0,
+    "speed": 850.0
+  },
+  {
+    "type": "transport",
+    "name": "Helicopter (Air)",
+    "consumption": 200.0,
+    "speed": 250.0
+  }
+]

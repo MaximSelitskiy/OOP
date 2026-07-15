@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="LR3toc++/LR3toc++.vcxproj" Id="dcd84722-dba1-46a9-b0ba-3171e27a9773" />
+</Solution>

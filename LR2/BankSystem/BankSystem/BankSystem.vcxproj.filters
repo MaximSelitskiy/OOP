@@ -25,6 +25,9 @@
     <Filter Include="Header Files\Money">
       <UniqueIdentifier>{f6ba4870-aaf6-40df-a364-94168c06f9d7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\TestGo">
+      <UniqueIdentifier>{07daba46-ec28-4964-ac5c-84357e98d6d5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Account.h">
@@ -56,6 +59,12 @@
     </ClInclude>
     <ClInclude Include="Card.h">
       <Filter>Header Files\Money</Filter>
+    </ClInclude>
+    <ClInclude Include="Struct.h">
+      <Filter>Header Files\TestGo</Filter>
+    </ClInclude>
+    <ClInclude Include="Phil.h">
+      <Filter>Header Files\TestGo</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

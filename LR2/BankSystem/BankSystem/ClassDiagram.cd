@@ -7,21 +7,21 @@
       <FileName>Account.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="AccountSavings" Collapsed="true">
+  <Class Name="AccountSavings">
     <Position X="4.5" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAACAAQAABAABAAAAAAAAAAA=</HashCode>
       <FileName>AccountSavings.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="CreditAccount" Collapsed="true">
+  <Class Name="CreditAccount">
     <Position X="6.75" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAABAAAAAAQAAAAAAAAABAAAAAAAAAAAAAA=</HashCode>
       <FileName>CreditAccount.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Client" Collapsed="true">
+  <Class Name="Client">
     <Position X="6.75" Y="1.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAABAAAAAAAAAAAAAAAAAMAAAAIACAAAAAAAAAQ=</HashCode>

@@ -36,7 +36,7 @@ int main() {
     std::cout << "\n-----------Снятие наличных-----------" << std::endl;
     double cashStep = 1000.0;
 
-    if (travelCard.checkPin(5555)) { 
+    if (travelCard.checkPin(5903)) { 
         if (cityATM.getCash() >= cashStep) { 
             if (myAcc.withdraw(cashStep)) { 
                 cityATM.refill(-cashStep); 
@@ -49,12 +49,13 @@ int main() {
         }
     }
 
-    std::cout << "\n--- Техподдержка ---" << std::endl;
+    std::cout << "\n-----------Техподдержка-----------" << std::endl;
     SupportTicket issue(101, "Не пришло СМС о транзакции");
     std::cout << "Создан тикет No101. Статус: В обработке." << std::endl;
-    issue.close(); 
+    issue.close();
+    std::cout << "Создан тикет No101. Статус: Решено." << std::endl;
 
-    std::cout << "\n---Статус счетов---" << std::endl;
+    std::cout << "\n-----------Статус счетов-----------"<< std::endl;
     myBank.showStatus();
     std::cout << "Долг по кредиту после начисления %: " << carLoan.getDebt() + (carLoan.getDebt() * 0.12) << std::endl;
 

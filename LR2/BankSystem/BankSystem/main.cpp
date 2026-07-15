@@ -6,16 +6,26 @@
 #include "Bank.h"
 #include "Department.h"
 #include "Card.h"
+#include "Phil.h"
 
 int main() {
 	setlocale(LC_ALL, "Russian");
+
+	Phil phil;
+	phil.Andrey();
 
 	Bank myBank("BSUIR_Bank");
 	Department* department = new Department("Brovky,6");
 	Employee* manager = new Employee("Максим", "Селицкий", "MP15629", "manager",5600,7);
 	department->addEmployee(manager);
 	myBank.addDepartment(department);
-
+	try {
+		manager->setNewSalary(100);
+	}
+	catch (const std::exception& e) {
+		std::cerr << "APPLICATION CRASHED: " << e.what() << std::endl;
+		return EXIT_FAILURE;
+	}
 	myBank.registerClient("Владимир", "Ленчевский", "MP789656", "+375297390927");
 	Client* vova = new Client("Владимир", "Ленчевский", "MP789656", "+375297390927");
 
@@ -29,7 +39,7 @@ int main() {
 
 	std::cout << "\n-----------Информация-----------\n";
 	vova->getDisplayInfo();
-
+	manager->getDisplayInfo();
 	std::cout << "Попытка оплаты 200 руб..." << std::endl;
 	if (myCard.pay(200, 1234)) {
 		std::cout << "Оплата прошла успешно! Новый баланс: " << myCard.getBalance() << "RUB" << std::endl;

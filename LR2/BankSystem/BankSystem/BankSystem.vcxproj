@@ -135,6 +135,8 @@
     <ClInclude Include="CreditAccount.h" />
     <ClInclude Include="Department.h" />
     <ClInclude Include="Employee.h" />
+    <ClInclude Include="Phil.h" />
+    <ClInclude Include="Struct.h" />
     <ClInclude Include="Person.h" />
     <ClInclude Include="Transaction.h" />
   </ItemGroup>

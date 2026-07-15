@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="CoworkingTests/CoworkingTests.vcxproj" Id="d010fdad-2b0d-4332-860c-7996224d2752" />
+  <Project Path="LR7/LR7.vcxproj" Id="481725a1-8870-429c-8f2f-a77d21516c12" />
+</Solution>
